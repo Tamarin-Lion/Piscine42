@@ -1,0 +1,18 @@
+
+
+
+i=2
+while(i == 2)
+i = read(42, res, 2);
+strjoin res res-1
+static resjoin
+
+in res y a \n
+si y a \n sort de la boucle
+
+//
+
+je suis un fichier
+et il y q des \n
+
+qhqh
