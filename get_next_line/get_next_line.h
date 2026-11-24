@@ -26,8 +26,18 @@ char	*ft_strjoin(char *s1, char *s2);
 
 size_t	ft_strlen(char *str, size_t i);
 
+char *ft_reset(char *srch, size_t n);
+
+char *ft_trunc(char *res);
+
+size_t	ft_checkn(char *res);
+
+char *ft_update(char *srch, char *res, int fd);
+
+void	*ft_calloc(size_t n, size_t size);
+
 #endif
 
-#ifndef BUFFER_SIZE
-# define BUFFER_SIZE 42
-#endif
+// #ifndef BUFFER_SIZE
+// # define BUFFER_SIZE 42
+// #endif
