@@ -5,54 +5,66 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: nbenhass <nbenhass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/20 19:40:57 by nbenhass          #+#    #+#             */
-/*   Updated: 2026/11/23 19:57:29 by nbenhass         ###   ########.fr       */
+/*   Created: 2026/11/30 16:31:49 by nbenhass          #+#    #+#             */
+/*   Updated: 2026/12/01 16:56:35 by nbenhass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_strjoin(char *s1, char *s2)
+size_t	ft_strlen(char *str, size_t n)
 {
-	int		i;
-	int		ires;
-	char	*res;
+	int	i;
 
 	i = 0;
-	ires = 0;
-	if (!s1 || !s2)
-		return (0);
-	res = malloc(sizeof(char) * (ft_strlen(s1, 0) + ft_strlen(s2, 0) + 1));
-	if (!res)
-		return (NULL);
-	while (s1[i])
-		res[ires++] = s1[i++];
-	i = 0;
-	while (s2[i])
-		res[ires++] = s2[i++];
-	res[ires] = '\0';
-	return (free(s1), res);
-}
-
-size_t	ft_strlen(char *str, size_t i)
-{
-	while (str[i])
+	while (str[n + i])
 		i++;
 	return (i);
 }
 
-void	*ft_calloc(size_t n, size_t size)
+size_t	ft_check_n(char *str)
 {
-	unsigned char	*ray;
-	size_t			i;
+	size_t	i;
 
 	i = 0;
-	if (size > (size_t)-1 / n && n != 0)
+	if (!str)
+		return (0);
+	while (str[i] && str[i] != '\n')
+		i++;
+	return (i);
+}
+
+char	*ft_strjoin(char *ststr, char *res)
+{
+	int		i;
+	int		j;
+	char	*str;
+
+	i = 0;
+	j = 0;
+	str = malloc(sizeof(char) * (ft_strlen(ststr, 0) + ft_strlen(res, 0) + 1));
+	if (!str)
 		return (NULL);
-	ray = malloc(size * n);
+	while (ststr[i])
+		str[j++] = ststr[i++];
+	i = 0;
+	while (res[i])
+		str[j++] = res[i++];
+	str[j] = '\0';
+	free(res);
+	return (str);
+}
+
+char	*ft_calloc(size_t n, size_t size)
+{
+	char	*ray;
+	size_t	i;
+
+	i = 0;
+	ray = malloc(sizeof(char) * size * n);
 	if (!ray)
 		return (NULL);
 	while (i < n * size)
-		ray[i++] = 0;
-	return ((void *)ray);
+		ray[i++] = '\0';
+	return (ray);
 }
